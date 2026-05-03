@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,11 +26,30 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; cursor: none; background-color: #F8F6F6; overflow-x: hidden; }
-        .font-heading { font-family: 'Space Grotesk', sans-serif; }
-        .font-mono { font-family: 'Fira Code', monospace; }
+        body {
+            font-family: 'Inter', sans-serif;
+            cursor: none;
+            background-color: #F8F6F6;
+            overflow-x: hidden;
+        }
+
+        *,
+        a,
+        button {
+            cursor: none !important;
+        }
+
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
 
         /* The Custom Mouse Pointer (Red Dot + Red Ring) */
         #custom-cursor {
@@ -43,6 +63,7 @@
             transform: translate(-50%, -50%);
             transition: transform 0.1s ease-out;
         }
+
         #cursor-ring {
             position: fixed;
             width: 32px;
@@ -59,24 +80,49 @@
         .hooks-filter {
             filter: url('#goo');
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             pointer-events: none;
             z-index: 0;
         }
-        .hooks-filter > div {
+
+        .hooks-filter>div {
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             border-radius: 50%;
             will-change: transform;
         }
-        .b1 { width: 450px; height: 450px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
-        .b2 { width: 650px; height: 650px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
-        .b3 { width: 850px; height: 850px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
+
+        .b1 {
+            width: 400px;
+            height: 450px;
+            background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%);
+        }
+
+        .b2 {
+            width: 850px;
+            height: 850px;
+            background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%);
+        }
+
+        .b3 {
+            width: 450px;
+            height: 400px;
+            background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%);
+        }
 
         /* Hamburger Animation */
-        .mk-hamburger-icon { transition: transform 0.4s ease-in-out, fill 0.3s; }
-        .menu-open .mk-hamburger-icon { transform: rotate(90deg); fill: #2A363B; }
+        .mk-hamburger-icon {
+            transition: transform 0.4s ease-in-out, fill 0.3s;
+        }
+
+        .menu-open .mk-hamburger-icon {
+            transform: rotate(90deg);
+            fill: #2A363B;
+        }
 
         /* Scramble Animation Effect */
         .scramble-text {
@@ -85,19 +131,53 @@
             overflow: hidden;
             animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
         }
-        @keyframes typing { from { width: 0 } to { width: 100% } }
-        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #CF4647; } }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: #CF4647;
+            }
+        }
 
         /* Scroll Reveal */
-        .scroll-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
-        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
-        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Sidebar lines */
-        .sidebar-line { width: 1px; background-color: #111827; height: 100px; margin-top: 16px; }
+        .sidebar-line {
+            width: 1px;
+            background-color: #111827;
+            height: 100px;
+            margin-top: 16px;
+        }
     </style>
 </head>
+
 <body class="text-darktext relative">
-    
+
     <!-- SVG Gooey Filter Definition -->
     <svg style="position: absolute; width: 0px; height: 0px; cursor: none;">
         <filter id="goo">
@@ -117,65 +197,73 @@
     <div id="custom-cursor" class="hidden lg:block"></div>
     <div id="cursor-ring" class="hidden lg:block"></div>
 
-    <!-- Top Left Avatar -->
-    <div class="fixed top-8 left-8 md:left-12 z-40">
-        <a href="/#home" class="block w-24 md:w-32 transition-transform hover:scale-105 pointer-events-auto">
-            <img src="/media/logo_v2.png" alt="KPN Logo" class="w-full h-auto object-contain">
+    <!-- Top Left Logo Container (Anchored to match socials) -->
+    <div id="top-logo-container" class="fixed top-8 left-8 md:left-12 w-8 h-3 flex items-center justify-center z-50 pointer-events-none transition-opacity duration-300">
+        <a href="/#home" class="block w-20 md:w-24 shrink-0 transition-transform duration-300 hover:scale-110 pointer-events-auto">
+            <img src="/media/logo_v2.png" alt="KPN Logo" class="w-full h-auto object-contain drop-shadow-sm">
         </a>
     </div>
 
     <!-- Top Right Nav Container (CV + Hamburger) -->
-    <div class="fixed top-8 right-8 md:right-12 z-50 flex items-center space-x-6">
+    <div class="fixed top-8 right-8 md:right-12 h-3 z-50 flex items-center space-x-6 pointer-events-auto">
         <!-- CV Button -->
-        <a href="#" class="hidden sm:block border border-secondary text-secondary hover:bg-secondary hover:text-white px-5 py-2 text-xs font-medium transition-colors bg-white/50 backdrop-blur-sm">
+        <a id="cv-button" href="#"
+            class="hidden sm:block border border-secondary text-secondary hover:bg-secondary hover:text-white px-5 py-2 text-xs font-medium transition-all duration-300 bg-white/50 backdrop-blur-sm">
             Curriculum Vitae | CV
         </a>
-        
+
         <!-- Hamburger Button -->
-        <button id="mobile-menu-btn" class="focus:outline-none hover:scale-110 transition-transform z-50">
+        <button id="mobile-menu-btn"
+            class="focus:outline-none hover:scale-110 transition-transform flex items-center justify-center w-8 h-8 relative z-50">
             <svg class="mk-hamburger-icon fill-secondary" width="30" height="30" viewBox="0 0 512 512">
-                <path d="M36.57,73.14h182.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57 C16.39,146.29,0,129.89,0,109.71C0,89.5,16.39,73.14,36.57,73.14z M292.57,365.71h182.86c20.21,0,36.57,16.36,36.57,36.57 c0,20.18-16.36,36.57-36.57,36.57H292.57c-20.18,0-36.57-16.39-36.57-36.57C256,382.07,272.39,365.71,292.57,365.71z M36.57,219.43 h438.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57C16.39,292.57,0,276.18,0,256 C0,235.79,16.39,219.43,36.57,219.43z"></path>
+                <path
+                    d="M36.57,73.14h182.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57 C16.39,146.29,0,129.89,0,109.71C0,89.5,16.39,73.14,36.57,73.14z M292.57,365.71h182.86c20.21,0,36.57,16.36,36.57,36.57 c0,20.18-16.36,36.57-36.57,36.57H292.57c-20.18,0-36.57-16.39-36.57-36.57C256,382.07,272.39,365.71,292.57,365.71z M36.57,219.43 h438.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57C16.39,292.57,0,276.18,0,256 C0,235.79,16.39,219.43,36.57,219.43z">
+                </path>
             </svg>
         </button>
     </div>
 
     <!-- Left Social Sidebar -->
-    <div class="hidden lg:flex fixed bottom-0 left-12 flex-col items-center space-y-4 z-30 text-darktext pointer-events-auto">
-        <a href="https://github.com/Prashanth-K-Narasimhan" target="_blank" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
-        <a href="https://linkedin.com/in/prashanth-k-narasimhan" target="_blank" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+    <div
+        class="hidden lg:flex fixed bottom-0 left-8 md:left-12 w-6 flex-col items-center space-y-4 z-30 text-darktext pointer-events-auto">
+        <a href="https://github.com/Prashanth-K-Narasimhan" target="_blank"
+            class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="feather feather-github">
+                <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                </path>
+            </svg></a>
+        <a href="https://linkedin.com/in/prashanth-k-narasimhan" target="_blank"
+            class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="feather feather-linkedin">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+            </svg></a>
         <div class="sidebar-line"></div>
     </div>
 
     <!-- Right Email Sidebar -->
-    <div class="hidden lg:flex fixed bottom-0 right-12 flex-col items-center space-y-6 z-30 text-dimtext pointer-events-auto">
-        <a href="mailto:prashanth.k.narasimhan@gmail.com" class="hover:text-secondary transition-transform hover:-translate-y-1 text-xs tracking-widest font-mono" style="writing-mode: vertical-rl;">
+    <div
+        class="hidden lg:flex fixed bottom-0 right-12 flex-col items-center space-y-6 z-30 text-dimtext pointer-events-auto">
+        <a href="mailto:prashanth.k.narasimhan@gmail.com"
+            class="hover:text-secondary transition-transform hover:-translate-y-1 text-xs tracking-widest font-mono"
+            style="writing-mode: vertical-rl;">
             prashanth.k.narasimhan@gmail.com
         </a>
         <div class="sidebar-line"></div>
     </div>
 
-    <!-- Fullscreen Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center transform -translate-y-full transition-transform duration-700 cubic-bezier(0.85, 0, 0.15, 1) font-heading text-5xl md:text-7xl space-y-8">
-        <a href="/#home" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
-            <span class="block group-hover:-translate-y-full transition-transform duration-300">Home</span>
-            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Home</span>
-        </a>
-        <a href="/#experience" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
-            <span class="block group-hover:-translate-y-full transition-transform duration-300">Experience</span>
-            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Experience</span>
-        </a>
-        <a href="/#projects" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
-            <span class="block group-hover:-translate-y-full transition-transform duration-300">Work</span>
-            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Work</span>
-        </a>
-        <a href="/#blog" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
-            <span class="block group-hover:-translate-y-full transition-transform duration-300">Blog</span>
-            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Blog</span>
-        </a>
-        <a href="/#contact" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
-            <span class="block group-hover:-translate-y-full transition-transform duration-300">Contact</span>
-            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Contact</span>
-        </a>
+    <!-- Minimalist Dropdown Menu -->
+    <div id="mobile-menu"
+        class="fixed top-24 right-8 md:right-12 bg-white/80 backdrop-blur-xl border border-white/60 shadow-2xl rounded-2xl z-40 flex flex-col py-6 px-8 transform opacity-0 scale-95 pointer-events-none transition-all duration-400 ease-out font-heading text-lg space-y-4">
+        <a href="/#home" class="hover:text-secondary transition text-right font-medium">Home</a>
+        <a href="/#experience" class="hover:text-secondary transition text-right font-medium">Experience</a>
+        <a href="/#projects" class="hover:text-secondary transition text-right font-medium">Work</a>
+        <a href="/#blog" class="hover:text-secondary transition text-right font-medium">Blog</a>
+        <a href="/#contact" class="hover:text-secondary transition text-right font-medium">Contact</a>
     </div>
 
     <!-- Main Content -->
@@ -195,33 +283,33 @@
         function toggleMenu() {
             isMenuOpen = !isMenuOpen;
             if (isMenuOpen) {
-                mobileBtn.classList.add('menu-open');
-                mobileMenu.classList.remove('-translate-y-full');
-                document.body.style.overflow = 'hidden';
+                document.body.classList.add('menu-open');
+                mobileMenu.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
             } else {
-                mobileBtn.classList.remove('menu-open');
-                mobileMenu.classList.add('-translate-y-full');
-                document.body.style.overflow = 'auto';
+                document.body.classList.remove('menu-open');
+                mobileMenu.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
             }
         }
 
         mobileBtn.addEventListener('click', toggleMenu);
         mobileLinks.forEach(link => link.addEventListener('click', () => {
-            if(isMenuOpen) toggleMenu();
+            if (isMenuOpen) toggleMenu();
         }));
 
         // 2. Fluid Gooey Physics & Pointer Logic
         if (window.innerWidth >= 1024) {
             const cursor = document.getElementById('custom-cursor');
             const ring = document.getElementById('cursor-ring');
-            
+
             const b1 = document.querySelector('.b1');
             const b2 = document.querySelector('.b2');
             const b3 = document.querySelector('.b3');
-            
-            let mouseX = window.innerWidth * 0.8; 
+
+            let mouseX = window.innerWidth * 0.8;
             let mouseY = window.innerHeight * 0.5;
-            
+
             let ringX = mouseX, ringY = mouseY;
             let x1 = mouseX, y1 = mouseY;
             let x2 = mouseX, y2 = mouseY;
@@ -230,7 +318,7 @@
             document.addEventListener('mousemove', (e) => {
                 mouseX = e.clientX;
                 mouseY = e.clientY;
-                
+
                 // Cursor dot moves instantly
                 cursor.style.left = mouseX + 'px';
                 cursor.style.top = mouseY + 'px';
@@ -251,23 +339,23 @@
                 ringY += (mouseY - ringY) * 0.2;
                 ring.style.left = ringX + 'px';
                 ring.style.top = ringY + 'px';
-                
+
                 // Fluid Gooey Physics
-                // b1 is the smallest and fastest (leads)
-                x1 += (mouseX - x1) * 0.04;
-                y1 += (mouseY - y1) * 0.04;
-                
-                // b2 is medium, follows b1
+                // b1 is the fast small blob (latched to mouse, slight lag)
+                x1 += (mouseX - x1) * 0.06;
+                y1 += (mouseY - y1) * 0.06;
+
+                // b2 is the massive blob, follows b1
                 x2 += (x1 - x2) * 0.03;
                 y2 += (y1 - y2) * 0.03;
-                
-                // b3 is largest, follows b2 (creates the tail/stretch)
-                x3 += (x2 - x3) * 0.02;
-                y3 += (y2 - y3) * 0.02;
 
-                if(b1) b1.style.transform = `translate3d(${x1}px, ${y1}px, 0) translate3d(-50%, -50%, 0)`;
-                if(b2) b2.style.transform = `translate3d(${x2}px, ${y2}px, 0) translate3d(-50%, -50%, 0)`;
-                if(b3) b3.style.transform = `translate3d(${x3}px, ${y3}px, 0) translate3d(-50%, -50%, 0)`;
+                // b3 is the slow small blob, lagging heavily behind the massive blob
+                x3 += (x2 - x3) * 0.015;
+                y3 += (y2 - y3) * 0.015;
+
+                if (b1) b1.style.transform = `translate3d(${x1}px, ${y1}px, 0) translate3d(-50%, -50%, 0)`;
+                if (b2) b2.style.transform = `translate3d(${x2}px, ${y2}px, 0) translate3d(-50%, -50%, 0)`;
+                if (b3) b3.style.transform = `translate3d(${x3}px, ${y3}px, 0) translate3d(-50%, -50%, 0)`;
 
                 requestAnimationFrame(animate);
             }
@@ -302,6 +390,32 @@
             });
         }, observerOptions);
         document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // 4. Hide Logo and CV on mobile when scrolled
+        const topLogo = document.getElementById('top-logo-container');
+        const cvBtn = document.getElementById('cv-button');
+        
+        function handleScrollState() {
+            // Apply only to screens smaller than 1024px (lg)
+            if (window.innerWidth < 1024) {
+                // If scrolled past 150px (start page)
+                if (window.scrollY > 150) {
+                    if (topLogo) { topLogo.style.opacity = '0'; topLogo.style.pointerEvents = 'none'; }
+                    if (cvBtn) { cvBtn.style.opacity = '0'; cvBtn.style.pointerEvents = 'none'; }
+                } else {
+                    if (topLogo) { topLogo.style.opacity = '1'; topLogo.style.pointerEvents = 'auto'; }
+                    if (cvBtn) { cvBtn.style.opacity = '1'; cvBtn.style.pointerEvents = 'auto'; }
+                }
+            } else {
+                // Reset for desktop
+                if (topLogo) { topLogo.style.opacity = '1'; topLogo.style.pointerEvents = 'auto'; }
+                if (cvBtn) { cvBtn.style.opacity = '1'; cvBtn.style.pointerEvents = 'auto'; }
+            }
+        }
+        
+        window.addEventListener('scroll', handleScrollState);
+        window.addEventListener('resize', handleScrollState);
     </script>
 </body>
+
 </html>
