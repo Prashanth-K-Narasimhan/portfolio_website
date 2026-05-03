@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Muhammad Aamir Malik | Full Stack Developer{% endblock %}
+
+{% block content %}
+<!-- HOME SECTION -->
+<section id="home" class="min-h-screen flex items-center relative px-6 md:px-16 lg:px-32 bg-transparent">
+
+    <!-- Main Content (Left Aligned) -->
+    <div class="relative z-10 max-w-2xl mt-16 md:mt-0">
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-extrabold font-heading text-darktext tracking-tight mb-2 scroll-reveal leading-none">
+            G'day, I'm<br>Muhammad Aamir,
+        </h1>
+        
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium font-heading text-secondary tracking-tight mb-8 scroll-reveal delay-100">
+            <span class="scramble-text pr-2 inline-block">I build things for the web.</span>
+        </h2>
+        
+        <p class="text-sm md:text-base text-dimtext mb-10 leading-relaxed scroll-reveal delay-200">
+            I'm a skilled full-stack developer with over 5 years of experience in the IT industry. Using React and Django, I create full-stack web apps that cater to the needs of diverse clients. My expertise lies in developing highly optimized and scalable platforms, ensuring that users have access to efficient and user-friendly applications.
+        </p>
+
+        <div class="scroll-reveal delay-300">
+            <a href="#contact" class="border border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-3 text-sm font-medium transition-colors inline-block">
+                Contact me!
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section id="experience" class="min-h-screen py-32 px-6 md:px-16 lg:px-32 bg-transparent">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex items-center mb-20 scroll-reveal w-full">
+            <h2 class="text-4xl md:text-6xl font-extrabold font-heading text-darktext whitespace-nowrap">
+                My Experience
+            </h2>
+            <div class="hidden sm:block flex-grow h-[2px] bg-gray-200 ml-10"></div>
+        </div>
+
+        <div class="relative border-l-4 border-gray-200 ml-4 md:ml-0 space-y-20">
+            <!-- Job 1 -->
+            <div class="relative pl-10 md:pl-16 scroll-reveal bg-white/50 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-sm">
+                <div class="absolute w-6 h-6 bg-primary rounded-full -left-[14px] top-6 ring-8 ring-[#FAFAFA]"></div>
+                <div class="flex flex-col md:flex-row md:items-baseline mb-3">
+                    <h3 class="text-3xl font-bold font-heading text-darktext">Senior Full Stack Developer</h3>
+                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ Softstings</span>
+                </div>
+                <p class="text-dimtext text-base font-mono mb-6">Jan 2024 - Present</p>
+                <ul class="space-y-4 text-dimtext text-lg list-disc list-inside leading-relaxed">
+                    <li>Spearheaded the development of a hybrid mobile application architecture using React Native.</li>
+                    <li>Optimized database queries in Django, reducing API response times by 40%.</li>
+                    <li>Mentored junior developers and enforced code quality through strict pull request reviews.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="relative pl-10 md:pl-16 scroll-reveal bg-white/50 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-sm">
+                <div class="absolute w-6 h-6 bg-gray-300 rounded-full -left-[14px] top-6 ring-8 ring-[#FAFAFA]"></div>
+                <div class="flex flex-col md:flex-row md:items-baseline mb-3">
+                    <h3 class="text-3xl font-bold font-heading text-darktext">Web Developer</h3>
+                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ Algoace</span>
+                </div>
+                <p class="text-dimtext text-base font-mono mb-6">May 2022 - Dec 2023</p>
+                <ul class="space-y-4 text-dimtext text-lg list-disc list-inside leading-relaxed">
+                    <li>Built complex user interfaces using React and Tailwind CSS.</li>
+                    <li>Integrated payment gateways like Stripe and PayPal for e-commerce platforms.</li>
+                    <li>Developed automated CI/CD pipelines using GitHub Actions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="min-h-screen py-32 px-6 md:px-16 lg:px-32 bg-transparent">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center mb-20 scroll-reveal w-full">
+            <h2 class="text-4xl md:text-6xl font-extrabold font-heading text-darktext whitespace-nowrap">
+                Featured Work
+            </h2>
+            <div class="hidden sm:block flex-grow h-[2px] bg-gray-200 ml-10"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {% for project in projects %}
+            <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-white group flex flex-col h-full overflow-hidden scroll-reveal hover:-translate-y-2">
+                {% if project.image %}
+                <div class="h-64 overflow-hidden bg-gray-50 relative">
+                    <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 pointer-events-none mix-blend-multiply"></div>
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                {% endif %}
+
+                <div class="p-8 flex flex-col flex-grow z-20">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-bold font-heading text-darktext group-hover:text-primary transition-colors">
+                            <a href="{{ project.live_url|default:'#' }}" target="_blank" class="static before:absolute before:inset-0">{{ project.title }}</a>
+                        </h3>
+                        <div class="flex space-x-3 ml-4 relative z-30">
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" class="text-gray-400 hover:text-darktext transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <p class="text-dimtext text-base mb-8 flex-grow leading-relaxed">
+                        {{ project.description }}
+                    </p>
+                    <div class="font-mono text-sm text-primary font-bold flex flex-wrap gap-x-4 gap-y-2 mt-auto">
+                        {{ project.tech_stack }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="min-h-[80vh] flex flex-col justify-center items-center py-32 px-6 bg-transparent text-center">
+    <div class="max-w-2xl mx-auto scroll-reveal bg-white/50 backdrop-blur-md p-16 rounded-3xl border border-white shadow-xl">
+        <p class="text-primary font-mono tracking-widest mb-6 text-sm md:text-base font-bold">What's Next?</p>
+        <h1 class="text-6xl md:text-8xl font-extrabold font-heading text-darktext tracking-tight mb-10">
+            Get In Touch
+        </h1>
+        <p class="text-xl text-dimtext mb-16 leading-relaxed">
+            Although I'm not currently looking for any new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+        </p>
+        <a href="mailto:hello@example.com" class="bg-darktext text-white hover:bg-primary hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 px-12 py-6 rounded-full font-bold inline-block text-xl">
+            Say Hello
+        </a>
+    </div>
+</section>
+{% endblock content %}
