@@ -3,7 +3,7 @@ from .models import Project
 from blog.models import Post
 
 def home(request):
-    projects = Project.objects.all().order_by('-created_at')
+    projects = Project.objects.filter(is_featured=True).order_by('-created_at')
     recent_posts = Post.objects.filter(status='published').order_by('-created_at')[:3]
     return render(request, 'portfolio/home.html', {'projects': projects, 'recent_posts': recent_posts})
 

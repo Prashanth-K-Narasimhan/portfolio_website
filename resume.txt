@@ -1,0 +1,102 @@
+. 
+.  
+ PRASHANTH  NARASIMHAN K  
+📍📍Chennai , TN, India    ✉ prashanth.k.narasimhan@gmail.com    📞📞+91 9944595166             linkedin.com/in/prashanth -k-narasimhan  
+Professional Summary  
+Full Stack Data Engineer  with ten years of experience in designing, developing, and managing large scale cloud data platforms across 
+enterprise and automotive domains. Skilled in building data architectures, streaming and batch data pipelines, orchestration , 
+governance , and  production -grade ML pipelines  on Google Cloud, spanning training orchestration, deployment, and monitoring . 
+At Ford Motor Company , I serve as the Technical Anchor  for the Connected Vehicle Data Platform (SCA V), responsible for designing and 
+maintaining pipelines that process telemetry from connected and electric vehicles across global markets. My work supports key  business 
+functions, including predictive maintenance, diagnostics, warranty analytics, and  over -the- air (OTA)  update tracking . 
+Experienced in building and optimizing data warehouses and data lakes using BigQuery, Dataflow, Dataproc  and Cloud Storage . 
+Contribute to data Modeling, performance tuning, data quality checks,  feature -ready datasets,  and compliance processes aligned with GDPR 
+and CCPA standards.  
+I focus on developing data systems that are scalable, reliable, and ready for advanced analytics and machine learning, combin ing practical 
+engineering depth with architectural thinking to deliver lasting data solutions.  
+Google Cloud Certified Professional Data Engineer | M.Tech in Data Science (BITS Pilani) . 
+Professional Experience  
+Full Stack Data Engineer (Technical Anchor) | Ford Motor India Private Limited | Chennai, India | October 2021 – Present  
+Role Overview:  
+Part of the Connected Vehicle Data Platform (SCA V)  team at Ford Motor Company , responsible for building and maintaining large scale 
+data pipelines on Google Cloud Platform  that integrate and process data from multiple connected vehicle sources. The platform brings 
+together information from in -vehicle telematics (TCU4G), mobile applications (FordPass and Lincolnway), charging systems (home 
+Wallbox and public networks), and vehicle metadata systems (SAVE, OTA, PAE)  to support advanced analytics and digital vehicle 
+experiences.  
+My work involves designing and maintaining data ingestion and transformation  and ML -enablement architectures  that deliver high 
+quality, governed data for predictive maintenance, diagnostics, charging analytics, and customer experience applications. I f ocus on 
+ensuring scalability, performance, and compliance with privacy standards such as GDPR  and CCPA  while collaborating with data science, 
+engineering, and platform teams across regions.  
+Key Responsibilities & Contributions  
+o Platform Design and Development:  Planned and built data pipelines  for both real -time  (Pub/Sub → Dataflow → BigQuery) and 
+batch  (Airflow → Dataflow/Dataproc → BigQuery) processing. These pipelines manage data from vehicle modems, sensors, and 
+telematics systems  and serve as upstream data sources for ML training and inference pipelines . 
+o Cloud Modernization:  Led the migration of over 840 TB  of structured and semi -structured data from on -prem Hadoop to 
+BigQuery , enabling scalable analytics and ML -ready datasets with improved query performance and cost efficiency . 
+o Supported end- to-end machine learning lifecycle pipelines on GCP, covering training data preparation, model training 
+orchestration, batch inference, monitoring, and scheduled retraining.  
+o Built automated ML workflows using Vertex AI Pipelines and Cloud Composer, integrating BigQuery and Cloud Storage to enable 
+reproducible and scalable model training.  
+o Framework Development:  Designed reusable ingestion and transformation frameworks  for handling CDC, SCD1/SCD2 , and 
+full refresh patterns. These standardized frameworks reduced development effort and improved maintainability.  
+o Implemented model versioning, metadata tracking, and lineage using MLflow and Vertex AI Model Registry to support 
+traceability across experiments and production deployments.  
+o Governance and Compliance:  Developed privacy and consent validation frameworks  aligned with GDPR  and CCPA . 
+Implemented data classification and masking  (CAT1 –CAT4) for sensitive data across regional systems.  
+o Data Quality and Optimization:  Implemented lineage tracking, validation, and auditing mechanisms  to improve 
+transparency. Optimized pipeline configuration and query performance, reducing ingestion latency by around 40% . 
+o Cross -Team Collaboration:  Partnered with Quality, Warranty, Legal, and Product Engineering  teams to deliver governed, 
+analytics -ready data sets for enterprise use.  
+o Leadership and Mentorship:  As the Technical Anchor  for a 12- member team, guided engineers on best practices, reviewed 
+designs, and collaborated with architects, DevOps, and data science teams to ensure reliable production delivery . 
+Environment : GCP (BigQuery, Dataflow, Pub/Sub, Cloud Composer, Cloud Run, Cloud Build, Vertex AI), Spark, Python, Kafka, SQL, 
+Terraform, Git, MLflow  
+. 
+.  
+  
+Big Data Engineer | HTC Global Services | Chennai, India | May 2019 -  October 2021  
+o Engineered Spark -based applications  (RDDs & DataFrames in Python) to deliver real -time pipelines  with Spark Streaming + 
+Kafka , enabling low -latency processing across business -critical workloads.  
+o Directed Hadoop migration  from 2.x → 3.x  and across distributions ( Hortonworks → Cloudera CDP ), while integrating APIs 
+(Baidu, Alibaba, AWS ) to expand enterprise data ecosystem.  
+o Optimized Spark performance  through memory tuning & serialization , resolving small -files bottleneck with HAR conversion , 
+which improved cluster efficiency and throughput . 
+o Modernized legacy pipelines  by replacing Pig scripts with Spark transformations , cutting technical debt and improving 
+maintainability & performance . 
+o Implemented Hive- on-HBase querying  for semi- structured data, improving data accessibility & analytics speed for 
+downstream consumers.  
+o Automated workflows  with Oozie DAGs and Jenkins CI/CD , reducing manual effort and accelerating deployment cycles . 
+o Processed and managed high -volume datasets in HDFS, strengthening scalability and reliability  of enterprise analytics 
+platforms.  
+Stack : Hadoop, MapReduce (Java),  PySpark, Python, Kafka, Hive , HBase , Oozie, Sqoop.  
+Web Application Developer | Cogmas IT Solutions | Chennai, India | Dec 2015 – Apr 2019 
+o Customized and deployed the MIFOS fintech platform  for NBFC -MFI clients , delivering production -ready lending and financial 
+solutions.  
+o Developed fintech modules with Java, Spring Boot, Hibernate, AngularJS, and MySQL , integrating CRIF & Equifax APIs  for 
+credit checks, designing loan modules (NCDs, margin funding, overdrafts) , and implementing RBI -compliant reporting 
+workflows.  
+o Mentored a 2 -member development team , ensuring technical delivery and client success while maintaining system reliability 
+in production.  
+Technical Skills  
+ Cloud & Platforms:  Google Cloud Platform (BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Run, Cloud Functions, Cloud 
+Composer, Cloud Build, Vertex AI, Terraform), AWS (S3, Glue, Redshift, Lambda)  
+ Data Engineering & Warehousing:  Spark (PySpark, SQL, RDDs, DataFrames), Hadoop (HDFS, YARN, MapReduce, Hive, Oozie), 
+Kafka, Sqoop, BigQuery, PostgreSQL, MySQL, Cassandra, HBase  
+ ML & MLOps:  Vertex AI (Pipelines, Training Jobs, Batch Prediction), MLflow, Feature Pipelines, Model Registry, CI/CD for ML, 
+Model Monitoring (basic)  
+ Workflow Orchestration & Automation: Airflow (Astronomer), Tekton, Jenkins, GitLab CI/CD  
+ DevOps & Infrastructure:  Docker, Kubernetes, Terraform, Cloud Build  
+ Programming & Frameworks:  Python, Java, SQL, Spring Boot, Hibernate, AngularJS  
+ Data Governance & Modeling:  GDPR, Data Classification (CAT1 –CAT4), Data Masking, Slowly Changing Dimensions (SCD1/2, 
+CDC, Kill -and -Fill)  
+ Analytics & BI:  Tableau, Power BI  (basic to intermediate exposure)  
+ AI & ML (Academic Exposure) : Computer Vision concepts including CNNs, object detection and tracking (YOLO -based models, 
+EfficientNet, DeepSORT), and semantic segmentation; familiarity with PyTorch and TensorFlow  
+Education  
+ M.Tech in Data Science  - BITS Pilani – Work Integrated Learning Programmes | Chennai, India | 2023  
+Dissertation:  Deep Learning -Based Lane Detection and Object Tracking in the CARLA simulator 
+using CNNs, YOLOv8, and DeepSORT. 
+ B.E. in Electrical and Electronics Engineering  - Coimbatore Institute of Technology | Coimbatore, India | 2014  
+Certifications  
+ Google Cloud Certified Professional Data Engineer | Google Cloud Platform | 2024  
+ Databricks Certified Associate Developer for Apache Spark 3.0 | Databricks | 2022  

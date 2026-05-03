@@ -9,15 +9,15 @@
     <!-- Main Content (Left Aligned) -->
     <div class="relative z-10 max-w-2xl mt-16 md:mt-0">
         <h1 class="text-6xl md:text-8xl lg:text-9xl font-extrabold font-heading text-darktext tracking-tight mb-2 scroll-reveal leading-none">
-            G'day, I'm<br>Muhammad Aamir,
+            G'day, I'm<br>Prashanth Narasimhan,
         </h1>
         
         <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium font-heading text-secondary tracking-tight mb-8 scroll-reveal delay-100">
-            <span class="scramble-text pr-2 inline-block">I build things for the web.</span>
+            <span class="scramble-text pr-2 inline-block">I build data platforms and ML pipelines.</span>
         </h2>
         
         <p class="text-sm md:text-base text-dimtext mb-10 leading-relaxed scroll-reveal delay-200">
-            I'm a skilled full-stack developer with over 5 years of experience in the IT industry. Using React and Django, I create full-stack web apps that cater to the needs of diverse clients. My expertise lies in developing highly optimized and scalable platforms, ensuring that users have access to efficient and user-friendly applications.
+            I'm a Full Stack Data Engineer with ten years of experience designing, developing, and managing large scale cloud data platforms. Skilled in building data architectures, streaming and batch pipelines, orchestration, and production-grade ML pipelines on Google Cloud.
         </p>
 
         <div class="scroll-reveal delay-300">
@@ -44,14 +44,14 @@
             <div class="relative pl-10 md:pl-16 scroll-reveal bg-white/50 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-sm">
                 <div class="absolute w-6 h-6 bg-primary rounded-full -left-[14px] top-6 ring-8 ring-[#FAFAFA]"></div>
                 <div class="flex flex-col md:flex-row md:items-baseline mb-3">
-                    <h3 class="text-3xl font-bold font-heading text-darktext">Senior Full Stack Developer</h3>
-                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ Softstings</span>
+                    <h3 class="text-3xl font-bold font-heading text-darktext">Full Stack Data Engineer</h3>
+                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ Ford Motor Company</span>
                 </div>
-                <p class="text-dimtext text-base font-mono mb-6">Jan 2024 - Present</p>
+                <p class="text-dimtext text-base font-mono mb-6">Oct 2021 - Present</p>
                 <ul class="space-y-4 text-dimtext text-lg list-disc list-inside leading-relaxed">
-                    <li>Spearheaded the development of a hybrid mobile application architecture using React Native.</li>
-                    <li>Optimized database queries in Django, reducing API response times by 40%.</li>
-                    <li>Mentored junior developers and enforced code quality through strict pull request reviews.</li>
+                    <li>Designed and maintained large scale data pipelines on Google Cloud Platform for predictive maintenance, diagnostics, and charging analytics.</li>
+                    <li>Led the migration of over 840 TB of structured and semi-structured data from on-prem Hadoop to BigQuery.</li>
+                    <li>Supported end-to-end machine learning lifecycle pipelines using Vertex AI, MLflow, and Cloud Composer.</li>
                 </ul>
             </div>
 
@@ -59,14 +59,14 @@
             <div class="relative pl-10 md:pl-16 scroll-reveal bg-white/50 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-sm">
                 <div class="absolute w-6 h-6 bg-gray-300 rounded-full -left-[14px] top-6 ring-8 ring-[#FAFAFA]"></div>
                 <div class="flex flex-col md:flex-row md:items-baseline mb-3">
-                    <h3 class="text-3xl font-bold font-heading text-darktext">Web Developer</h3>
-                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ Algoace</span>
+                    <h3 class="text-3xl font-bold font-heading text-darktext">Big Data Engineer</h3>
+                    <span class="text-primary font-mono text-base md:ml-4 font-bold">@ HTC Global Services</span>
                 </div>
-                <p class="text-dimtext text-base font-mono mb-6">May 2022 - Dec 2023</p>
+                <p class="text-dimtext text-base font-mono mb-6">May 2019 - Oct 2021</p>
                 <ul class="space-y-4 text-dimtext text-lg list-disc list-inside leading-relaxed">
-                    <li>Built complex user interfaces using React and Tailwind CSS.</li>
-                    <li>Integrated payment gateways like Stripe and PayPal for e-commerce platforms.</li>
-                    <li>Developed automated CI/CD pipelines using GitHub Actions.</li>
+                    <li>Engineered Spark-based applications to deliver real-time pipelines with Spark Streaming and Kafka.</li>
+                    <li>Directed Hadoop migration from 2.x to 3.x and optimized Spark performance through memory tuning.</li>
+                    <li>Automated workflows with Oozie DAGs and Jenkins CI/CD, reducing manual effort.</li>
                 </ul>
             </div>
         </div>
@@ -113,6 +113,61 @@
                 </div>
             </div>
             {% endfor %}
+        </div>
+
+        <div class="mt-16 scroll-reveal relative z-20">
+            <a href="/projects/" class="border border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-3 text-sm font-medium transition-colors inline-block">
+                View All Projects
+            </a>
+        </div>
+    </div>
+</section>
+<!-- BLOG SECTION -->
+<section id="blog" class="min-h-screen py-32 px-6 md:px-16 lg:px-32 bg-transparent">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center mb-20 scroll-reveal w-full">
+            <h2 class="text-4xl md:text-6xl font-extrabold font-heading text-darktext whitespace-nowrap">
+                Recent Writing
+            </h2>
+            <div class="hidden sm:block flex-grow h-[2px] bg-gray-200 ml-10"></div>
+        </div>
+
+        <div class="max-w-3xl space-y-12">
+            {% for post in recent_posts %}
+            <article class="group relative bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-white scroll-reveal hover:-translate-y-2">
+                <div class="flex items-center space-x-4 text-sm font-mono text-primary mb-4 font-bold">
+                    <time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|date:"M d, Y" }}</time>
+                    <div class="w-12 h-[2px] bg-primary/30"></div>
+                    <div class="flex space-x-3 text-xs text-dimtext">
+                        {% for tag in post.tags.all %}
+                        <span class="uppercase tracking-wider">{{ tag.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl sm:text-3xl font-bold font-heading mb-4 text-darktext group-hover:text-primary transition-colors">
+                    <a href="{% url 'blog:post_detail' post.slug %}" class="static before:absolute before:inset-0">{{ post.title }}</a>
+                </h3>
+                
+                <div class="text-dimtext mb-6 leading-relaxed text-lg">
+                    {{ post.content|striptags|truncatewords:40 }}
+                </div>
+                
+                <span class="text-secondary font-medium text-sm inline-flex items-center group-hover:translate-x-2 transition-transform">
+                    Read More &rarr;
+                </span>
+            </article>
+            {% empty %}
+            <div class="py-12 border-t border-gray-100 scroll-reveal bg-white/50 backdrop-blur-sm p-8 rounded-2xl border border-white">
+                <p class="text-dimtext font-mono text-lg">No posts published yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-16 scroll-reveal relative z-20">
+            <a href="/blog/" class="border border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-3 text-sm font-medium transition-colors inline-block">
+                View All Posts
+            </a>
         </div>
     </div>
 </section>

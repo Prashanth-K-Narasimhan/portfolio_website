@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Muhammad Aamir Malik | Full Stack Developer{% endblock %}</title>
+    <title>{% block title %}Prashanth Narasimhan | Full Stack Data Engineer{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#eed25e',   // The Mustard Yellow Blob Color
-                        secondary: '#ef4444', // The Red accent
-                        lightbg: '#fafafa',   // Off-white background
-                        darktext: '#2b3440',  // Dark slate text
+                        primary: '#F5D061',
+                        secondary: '#CF4647',
+                        lightbg: '#F8F6F6',
+                        darktext: '#2A363B',
                         dimtext: '#6b7280'
                     },
                     fontFamily: {
@@ -27,7 +27,7 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; cursor: none; background-color: #fafafa; overflow-x: hidden; }
+        body { font-family: 'Inter', sans-serif; cursor: none; background-color: #F8F6F6; overflow-x: hidden; }
         .font-heading { font-family: 'Space Grotesk', sans-serif; }
         .font-mono { font-family: 'Fira Code', monospace; }
 
@@ -36,7 +36,7 @@
             position: fixed;
             width: 8px;
             height: 8px;
-            background-color: #ef4444;
+            background-color: #CF4647;
             border-radius: 50%;
             pointer-events: none;
             z-index: 10000;
@@ -47,7 +47,7 @@
             position: fixed;
             width: 32px;
             height: 32px;
-            border: 1px solid #ef4444;
+            border: 1px solid #CF4647;
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
@@ -55,42 +55,38 @@
             transition: width 0.2s, height 0.2s, background-color 0.2s;
         }
 
-        /* The Massive Follower Balloon */
-        .hero-balloon {
+        /* Fluid Gooey Blobs (SVG Filtered) */
+        .hooks-filter {
+            filter: url('#goo');
             position: fixed;
-            width: 850px;
-            height: 850px;
-            background: radial-gradient(circle at 35% 35%, #fae175, #eed25e, #cba932);
-            border-radius: 50% 50% 40% 60% / 60% 40% 50% 50%;
-            box-shadow: inset -40px -40px 80px rgba(0,0,0,0.15), inset 40px 40px 80px rgba(255,255,255,0.6);
-            animation: morph 8s ease-in-out infinite;
-            z-index: 0;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
             pointer-events: none;
-            transform: translate(-50%, -50%);
-            /* Start positioned on the right */
-            left: 80%;
-            top: 50%;
+            z-index: 0;
         }
-        @keyframes morph {
-            0% { border-radius: 50% 50% 40% 60% / 60% 40% 50% 50%; }
-            50% { border-radius: 40% 60% 50% 50% / 50% 50% 60% 40%; }
-            100% { border-radius: 50% 50% 40% 60% / 60% 40% 50% 50%; }
+        .hooks-filter > div {
+            position: absolute;
+            top: 0; left: 0;
+            border-radius: 50%;
+            will-change: transform;
         }
+        .b1 { width: 450px; height: 450px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
+        .b2 { width: 650px; height: 650px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
+        .b3 { width: 850px; height: 850px; background: radial-gradient(circle at 35% 35%, #fcecae 0%, #F5D061 40%, #d3a41c 80%, #a67f10 100%); }
 
         /* Hamburger Animation */
-        .hamburger-line { transition: all 0.3s ease-in-out; }
-        .menu-open .line-1 { transform: translateY(6px) rotate(45deg); }
-        .menu-open .line-2 { transform: translateY(-6px) rotate(-45deg); width: 32px !important; }
+        .mk-hamburger-icon { transition: transform 0.4s ease-in-out, fill 0.3s; }
+        .menu-open .mk-hamburger-icon { transform: rotate(90deg); fill: #2A363B; }
 
         /* Scramble Animation Effect */
         .scramble-text {
-            border-right: 2px solid #ef4444;
+            border-right: 2px solid #CF4647;
             white-space: nowrap;
             overflow: hidden;
             animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
         }
         @keyframes typing { from { width: 0 } to { width: 100% } }
-        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ef4444; } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #CF4647; } }
 
         /* Scroll Reveal */
         .scroll-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
@@ -102,8 +98,20 @@
 </head>
 <body class="text-darktext relative">
     
-    <!-- The Giant 3D Balloon Follower -->
-    <div id="balloon-follower" class="hero-balloon hidden lg:block"></div>
+    <!-- SVG Gooey Filter Definition -->
+    <svg style="position: absolute; width: 0px; height: 0px; cursor: none;">
+        <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="30"></feGaussianBlur>
+            <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -7"></feColorMatrix>
+        </filter>
+    </svg>
+
+    <!-- The Fluid Gooey Blobs -->
+    <div class="hooks-filter hidden lg:block">
+        <div class="b3" style="transform: translate3d(80vw, 50vh, 0px) translate3d(-50%, -50%, 0px);"></div>
+        <div class="b2" style="transform: translate3d(80vw, 50vh, 0px) translate3d(-50%, -50%, 0px);"></div>
+        <div class="b1" style="transform: translate3d(80vw, 50vh, 0px) translate3d(-50%, -50%, 0px);"></div>
+    </div>
 
     <!-- Custom Cursor (Red Dot + Red Ring) -->
     <div id="custom-cursor" class="hidden lg:block"></div>
@@ -111,9 +119,9 @@
 
     <!-- Top Left Avatar -->
     <div class="fixed top-8 left-8 md:left-12 z-40">
-        <div class="w-12 h-12 rounded-full bg-darktext shadow-sm border-2 border-secondary overflow-hidden flex items-center justify-center">
-            <span class="text-[10px] text-white">Aamir</span>
-        </div>
+        <a href="/#home" class="block w-24 md:w-32 transition-transform hover:scale-105 pointer-events-auto">
+            <img src="/media/logo_v2.png" alt="KPN Logo" class="w-full h-auto object-contain">
+        </a>
     </div>
 
     <!-- Top Right Nav Container (CV + Hamburger) -->
@@ -123,43 +131,48 @@
             Curriculum Vitae | CV
         </a>
         
-        <!-- Hamburger Button (Staggered red lines) -->
-        <button id="mobile-menu-btn" class="flex flex-col justify-center items-end w-8 h-8 focus:outline-none hover:scale-110 transition-transform">
-            <div class="hamburger-line line-1 w-8 h-[2px] bg-secondary mb-2.5"></div>
-            <div class="hamburger-line line-2 w-6 h-[2px] bg-secondary"></div>
+        <!-- Hamburger Button -->
+        <button id="mobile-menu-btn" class="focus:outline-none hover:scale-110 transition-transform z-50">
+            <svg class="mk-hamburger-icon fill-secondary" width="30" height="30" viewBox="0 0 512 512">
+                <path d="M36.57,73.14h182.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57 C16.39,146.29,0,129.89,0,109.71C0,89.5,16.39,73.14,36.57,73.14z M292.57,365.71h182.86c20.21,0,36.57,16.36,36.57,36.57 c0,20.18-16.36,36.57-36.57,36.57H292.57c-20.18,0-36.57-16.39-36.57-36.57C256,382.07,272.39,365.71,292.57,365.71z M36.57,219.43 h438.86c20.21,0,36.57,16.36,36.57,36.57c0,20.18-16.36,36.57-36.57,36.57H36.57C16.39,292.57,0,276.18,0,256 C0,235.79,16.39,219.43,36.57,219.43z"></path>
+            </svg>
         </button>
     </div>
 
     <!-- Left Social Sidebar -->
-    <div class="hidden lg:flex fixed bottom-0 left-12 flex-col items-center space-y-4 z-10 text-darktext">
-        <a href="#" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-        <a href="#" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+    <div class="hidden lg:flex fixed bottom-0 left-12 flex-col items-center space-y-4 z-30 text-darktext pointer-events-auto">
+        <a href="https://github.com/Prashanth-K-Narasimhan" target="_blank" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+        <a href="https://linkedin.com/in/prashanth-k-narasimhan" target="_blank" class="hover:text-secondary transition-transform hover:-translate-y-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
         <div class="sidebar-line"></div>
     </div>
 
     <!-- Right Email Sidebar -->
-    <div class="hidden lg:flex fixed bottom-0 right-12 flex-col items-center space-y-6 z-10 text-dimtext">
-        <a href="mailto:malikaamirdev@gmail.com" class="hover:text-secondary transition-transform hover:-translate-y-1 text-xs tracking-widest font-mono" style="writing-mode: vertical-rl;">
-            malikaamirdev@gmail.com
+    <div class="hidden lg:flex fixed bottom-0 right-12 flex-col items-center space-y-6 z-30 text-dimtext pointer-events-auto">
+        <a href="mailto:prashanth.k.narasimhan@gmail.com" class="hover:text-secondary transition-transform hover:-translate-y-1 text-xs tracking-widest font-mono" style="writing-mode: vertical-rl;">
+            prashanth.k.narasimhan@gmail.com
         </a>
         <div class="sidebar-line"></div>
     </div>
 
     <!-- Fullscreen Menu Overlay -->
     <div id="mobile-menu" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center transform -translate-y-full transition-transform duration-700 cubic-bezier(0.85, 0, 0.15, 1) font-heading text-5xl md:text-7xl space-y-8">
-        <a href="#home" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
+        <a href="/#home" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
             <span class="block group-hover:-translate-y-full transition-transform duration-300">Home</span>
             <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Home</span>
         </a>
-        <a href="#experience" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
+        <a href="/#experience" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
             <span class="block group-hover:-translate-y-full transition-transform duration-300">Experience</span>
             <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Experience</span>
         </a>
-        <a href="#projects" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
+        <a href="/#projects" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
             <span class="block group-hover:-translate-y-full transition-transform duration-300">Work</span>
             <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Work</span>
         </a>
-        <a href="#contact" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
+        <a href="/#blog" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
+            <span class="block group-hover:-translate-y-full transition-transform duration-300">Blog</span>
+            <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Blog</span>
+        </a>
+        <a href="/#contact" class="hover:text-secondary transition mobile-link group relative overflow-hidden">
             <span class="block group-hover:-translate-y-full transition-transform duration-300">Contact</span>
             <span class="absolute top-full left-0 text-secondary group-hover:-translate-y-full transition-transform duration-300">Contact</span>
         </a>
@@ -197,17 +210,22 @@
             if(isMenuOpen) toggleMenu();
         }));
 
-        // 2. Giant Balloon & Pointer Logic
+        // 2. Fluid Gooey Physics & Pointer Logic
         if (window.innerWidth >= 1024) {
             const cursor = document.getElementById('custom-cursor');
             const ring = document.getElementById('cursor-ring');
-            const balloon = document.getElementById('balloon-follower');
+            
+            const b1 = document.querySelector('.b1');
+            const b2 = document.querySelector('.b2');
+            const b3 = document.querySelector('.b3');
             
             let mouseX = window.innerWidth * 0.8; 
             let mouseY = window.innerHeight * 0.5;
             
             let ringX = mouseX, ringY = mouseY;
-            let balloonX = mouseX, balloonY = mouseY;
+            let x1 = mouseX, y1 = mouseY;
+            let x2 = mouseX, y2 = mouseY;
+            let x3 = mouseX, y3 = mouseY;
 
             document.addEventListener('mousemove', (e) => {
                 mouseX = e.clientX;
@@ -234,11 +252,22 @@
                 ring.style.left = ringX + 'px';
                 ring.style.top = ringY + 'px';
                 
-                // Giant balloon follows VERY slowly (the "behind the pointer" effect)
-                balloonX += (mouseX - balloonX) * 0.02; // Very low spring constant
-                balloonY += (mouseY - balloonY) * 0.02;
-                balloon.style.left = balloonX + 'px';
-                balloon.style.top = balloonY + 'px';
+                // Fluid Gooey Physics
+                // b1 is the smallest and fastest (leads)
+                x1 += (mouseX - x1) * 0.04;
+                y1 += (mouseY - y1) * 0.04;
+                
+                // b2 is medium, follows b1
+                x2 += (x1 - x2) * 0.03;
+                y2 += (y1 - y2) * 0.03;
+                
+                // b3 is largest, follows b2 (creates the tail/stretch)
+                x3 += (x2 - x3) * 0.02;
+                y3 += (y2 - y3) * 0.02;
+
+                if(b1) b1.style.transform = `translate3d(${x1}px, ${y1}px, 0) translate3d(-50%, -50%, 0)`;
+                if(b2) b2.style.transform = `translate3d(${x2}px, ${y2}px, 0) translate3d(-50%, -50%, 0)`;
+                if(b3) b3.style.transform = `translate3d(${x3}px, ${y3}px, 0) translate3d(-50%, -50%, 0)`;
 
                 requestAnimationFrame(animate);
             }
@@ -250,14 +279,14 @@
                 el.addEventListener('mouseenter', () => {
                     ring.style.width = '48px';
                     ring.style.height = '48px';
-                    ring.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
-                    cursor.style.transform = 'translate(-50%, -50%) scale(0)'; // Hide dot on hover
+                    ring.style.backgroundColor = 'rgba(207, 70, 71, 0.1)';
+                    cursor.style.transform = 'translate(-50%, -50%) scale(0)';
                 });
                 el.addEventListener('mouseleave', () => {
                     ring.style.width = '32px';
                     ring.style.height = '32px';
                     ring.style.backgroundColor = 'transparent';
-                    cursor.style.transform = 'translate(-50%, -50%) scale(1)'; // Show dot
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
                 });
             });
         }
